@@ -1,0 +1,34 @@
+@media (min-width: 1000px) {
+  .screen-mode .page-body { height: 100vh; display: flex; flex-direction: column; padding: 18px 25px 10px; }
+  .screen-mode .page-heading { margin-bottom: 14px; flex-shrink: 0; }
+  .screen-mode .page-heading h1 { font-size: 22px; margin: 0; }
+  .screen-mode .page-heading .eyebrow, .screen-mode .page-heading p { display: none; }
+  .screen-mode .filter-bar { height: 44px; margin-bottom: 12px; flex-shrink: 0; }
+  .screen-mode .metrics { margin-bottom: 14px; flex-shrink: 0; }
+  .screen-mode .metric-card { padding: 12px 18px 10px; }
+  .screen-mode .metric-value { margin: 5px 0; font-size: 32px; }
+  .screen-mode .dashboard-grid { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr) 133px; gap: 13px; }
+  .screen-mode .map-panel { min-height: 0; }
+  .screen-mode .map-panel .panel-heading { height: 53px; flex-shrink: 0; }
+  .screen-mode .network-map { min-height: 0; }
+  .screen-mode .map-footer { flex-shrink: 0; }
+  .screen-mode .right-column { min-height: 0; gap: 12px; }
+  .screen-mode .alarm-preview { min-height: 0; flex: 1; display: flex; flex-direction: column; }
+  .screen-mode .alarm-preview-list { overflow: auto; }
+  .screen-mode .alarm-preview-item { padding: 10px 0; }
+  .screen-mode .right-column .panel-heading { height: 42px; min-height: 42px; }
+  .screen-mode .pressure-preview { min-height: 0; flex: 1.12; display: flex; flex-direction: column; }
+  .screen-mode .selected-point { padding-top: 9px; }
+  .screen-mode .pressure-preview .pressure-chart { flex: 1; min-height: 45px; height: auto; }
+  .screen-mode .pressure-readout { padding-top: 5px; }
+  .screen-mode .chart-footer { margin-bottom: 8px; }
+  .screen-mode .zone-panel .panel-heading { height: 36px; }
+  .screen-mode .zone-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 9px 13px; gap: 10px; }
+  .screen-mode .zone-card { padding: 8px 10px; }
+  .screen-mode .zone-card > strong { margin-top: 4px; font-size: 16px; }
+  .screen-mode .zone-meter { margin-top: 6px; }
+  .screen-mode .zone-card p { margin-top: 5px; }
+  .screen-mode .page-footer { padding-top: 9px; flex-shrink: 0; }
+  .screen-mode .data-panel { flex: 1; min-height: 0; overflow: auto; }
+}
+
