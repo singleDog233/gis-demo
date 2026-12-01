@@ -76,6 +76,6 @@ if ! systemctl reload caddy; then
     exit 1
 fi
 systemctl enable caddy
-curl --fail --silent --show-error http://127.0.0.1/healthz
-curl --fail --silent --show-error --output /dev/null http://127.0.0.1/
+curl --fail --silent --show-error http://127.0.0.1:8080/healthz
+curl --fail --silent --show-error --output /dev/null http://127.0.0.1:8080/
 printf '\nApplication and initialized database verified. Release: %s\n' "$release_dir"

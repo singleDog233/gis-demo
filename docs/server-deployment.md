@@ -7,8 +7,8 @@
 | 项目 | 值 |
 | --- | --- |
 | 操作系统 | Ubuntu 24.04.4 LTS |
-| Web 服务 | 复用现有 Caddy 2.11.7，监听 TCP 80 |
-| 发布目录 | /opt/water-demo/releases/20261201T173236 |
+| Web 服务 | 复用现有 Caddy 2.11.7，监听 TCP 8080 |
+| 发布目录 | /opt/water-demo/releases/20261201T101207Z |
 | 当前发布链接 | /opt/water-demo/current |
 | Caddy 配置 | /etc/caddy/Caddyfile |
 | 数据库 | PostgreSQL 16.15 / PostGIS 3.4.2 |
@@ -22,7 +22,9 @@
 
 数据库密码为服务器生成的随机值，不写入项目或部署包。应用由 Caddy 持续运行，PostgreSQL 和 Caddy 已启用开机启动。
 
-此阶段继续使用原来的静态前端，告警操作仍保存在各浏览器 localStorage；数据库已实际部署并初始化，前端尚未通过业务 API 连接数据库。没有新增真实 IoT、SCADA 或 GeoServer 服务。天地图仍需单独配置有效 Key。
+此阶段继续使用静态前端，告警操作仍保存在各浏览器 localStorage；数据库已实际部署并初始化，前端尚未通过业务 API 连接数据库。没有新增真实 IoT、SCADA 或 GeoServer 服务。已配置浏览器端天地图 Key，默认加载矢量底图及中文注记，可切换影像，失败仍回退离线。
+
+本次仅发布新前端与配套文件，未重跑数据库初始化或种子导入。上一发布 `/opt/water-demo/releases/20261201T173236` 保留，以便回滚。
 
 ## 已初始化并核验的数据
 
@@ -37,13 +39,13 @@
 
 数据库备份已恢复到独立的临时验证库，重新执行完整数据核验通过；验证后已删除该临时库，业务库保留。
 
-## 访问核验与公网阻塞
+## 访问核验
 
-服务器内部 `http://127.0.0.1/` 和 `/healthz` 均成功。通过 SSH 转发到本机 5180 的浏览器已加载实际生产构建，地图、地方坐标和天地图设置正常，浏览器错误日志为空。
+已将 Web 监听端口从 80 改为 8080，访问入口为 `http://124.220.180.150:8080/`。服务器内部 `http://127.0.0.1:8080/` 返回 HTTP 200，`http://127.0.0.1:8080/healthz` 返回 `ok`。确认 Caddy 监听全部地址的 8080，已停止监听 80；Caddy 和 PostgreSQL 服务正常。此配置通过 IP 和 HTTP 访问，无需在 Caddy 中配置域名。
 
-部署时从本机检测：公网 TCP 22 可连接，TCP 80 超时。服务器 Caddy 正在监听全部地址的 80，UFW 未启用，主机 INPUT 策略为 ACCEPT，没有阻止 80 的规则。尚需检查并放通腾讯云实例的云防火墙或安全组入站 TCP 80；未取得云控制台操作接口，未修改云端规则。
+2026-12-01 初次切换后公网连接曾超时；本次发布时重新核验，公网 `/healthz` 返回 HTTP 200 和 `ok`，浏览器已通过公网地址加载生产构建，天地图矢量、影像和中文注记均成功显示，浏览器错误日志为空。主机未启用 UFW，PostgreSQL 仍仅监听 localhost:5432。云端防火墙由用户配置，本次未修改其规则。
 
-公网目标地址为 `http://124.220.180.150/`，需在云端放通后重新核验。尚未配置 HTTPS 域名。SSH 临时预览为 `http://127.0.0.1:5180/`，依赖本机转发进程，不能代替公网入口。
+尚未配置 HTTPS。此前指向服务器 80 端口的 SSH 临时转发已不适用；需要临时预览时，应将转发目标改为服务器 `127.0.0.1:8080`。
 
 ## 运维命令
 
@@ -51,6 +53,7 @@
 
 ~~~bash
 sudo systemctl status caddy postgresql@16-main
+curl --fail http://127.0.0.1:8080/healthz
 sudo -u postgres psql -d water_demo -f /opt/water-demo/current/deploy/verify.sql
 sudo -u postgres psql -d water_demo -c "SELECT * FROM water_ads.dashboard('2026-12-01T02:42:00Z');"
 sudo journalctl -u caddy -n 50 --no-pager

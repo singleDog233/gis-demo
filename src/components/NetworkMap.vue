@@ -22,12 +22,12 @@ const target = ref<HTMLDivElement>()
 const layersOpen = ref(false)
 const pipesVisible = ref(true)
 const labelsVisible = ref(true)
-const basemap = ref<Basemap>('offline')
 function initialKey() {
  try { return sessionStorage.getItem('water-tianditu-key') || import.meta.env.VITE_TIANDITU_KEY?.trim() || '' }
  catch { return import.meta.env.VITE_TIANDITU_KEY?.trim() || '' }
 }
 const activeKey = ref(initialKey())
+const basemap = ref<Basemap>(isTiandituKey(activeKey.value) ? 'vector' : 'offline')
 const keyInput = ref(activeKey.value)
 const keyError = ref('')
 const onlineVisible = ref(false)

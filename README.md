@@ -2,6 +2,8 @@
 
 用于市内供水监测的静态演示：Vue 3 + TypeScript + OpenLayers + ECharts。无需数据库、GeoServer、在线底图或 IoT 服务即可运行。示例城市、地图和设备数据均为虚构。
 
+完整建设方案见 [城市供水监测预警系统详细设计](docs/城市供水监测预警系统详细设计.md)，覆盖目标架构、IoT、预警状态机、GIS/地方坐标、数仓、API、权限、部署和验收，并区分当前演示与待建设功能。
+
 ## 启动演示
 
 腾讯云部署与初始化记录见 [docs/server-deployment.md](docs/server-deployment.md)，包含运行目录、数据库核验、备份和公网端口状态。页面目前仍使用静态示例数据。
