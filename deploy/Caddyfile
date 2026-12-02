@@ -5,10 +5,16 @@
     header Referrer-Policy strict-origin-when-cross-origin
     @health path /healthz
     respond @health "ok" 200
+    handle /api/* {
+        header Cache-Control "no-store"
+        reverse_proxy 127.0.0.1:8081
+    }
     @index path / /index.html
     header @index Cache-Control "no-cache"
     @assets path /assets/*
     header @assets Cache-Control "public, max-age=31536000, immutable"
+    @offlineMap path /maps/ningbo-*.geojson
+    header @offlineMap Cache-Control "public, max-age=31536000, immutable"
     @hidden path /.env* /.git/* /database/* /deploy/*
     respond @hidden 404
     file_server

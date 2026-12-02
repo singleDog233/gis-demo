@@ -13,4 +13,4 @@ artifacts/
 *.sql.gz
 deploy/secrets/
 deploy/backups/
-
+backend/target/

@@ -1,0 +1,51 @@
+# 生产环境由 Caddy 对外提供入口，API 默认仅绑定本机。
+server:
+  # API 监听地址，可通过 WATER_BIND 覆盖。
+  address: ${WATER_BIND:127.0.0.1}
+  # API 本机端口，避免与前端非标端口冲突。
+  port: ${WATER_PORT:8081}
+  # 退出时等待在途请求完成。
+  shutdown: graceful
+  # 对外隐藏异常消息和堆栈，业务错误由 ApiErrors 统一输出。
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  # 独立应用账号连接 PostgreSQL，密码必须由环境变量提供。
+  datasource:
+    url: ${WATER_DB_URL:jdbc:postgresql://127.0.0.1:5432/water_demo}
+    username: ${WATER_DB_USER:water_api}
+    password: ${WATER_DB_PASSWORD}
+    # 限制连接数和等待时间，适配单机演示资源。
+    hikari:
+      # 连接池最多五个数据库连接。
+      maximum-pool-size: 5
+      # 至少保留一个空闲连接。
+      minimum-idle: 1
+      # 等待连接超时时间，单位毫秒。
+      connection-timeout: 5000
+      data-source-properties:
+        # 单条 SQL 最长执行十秒，防止异常查询长期占用连接。
+        options: -c statement_timeout=10000
+  # 接口时间统一按 UTC 序列化，页面按北京时间展示。
+  jackson:
+    time-zone: UTC
+mybatis-plus:
+  # 自定义 SQL 映射文件路径。
+  mapper-locations: classpath:/mapper/*.xml
+  configuration:
+    # 将数据库下划线字段映射到 Java 驼峰属性。
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+# 水务业务查询模式及写入能力。
+water:
+  # demo 固定业务时刻；live 按服务端当前时间查询。
+  mode: ${WATER_MODE:demo}
+  # 默认演示时刻：北京时间 2026-12-01 10:42。
+  demo-as-of: ${WATER_DEMO_AS_OF:2026-12-01T02:42:00Z}
+  # 共享写凭证；为空时禁用告警处置，不写入版本库。
+  write-token: ${WATER_WRITE_TOKEN:}
+logging:
+  level:
+    root: INFO

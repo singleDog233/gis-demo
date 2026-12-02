@@ -1,50 +1,50 @@
 INSERT INTO water_ref.zone(zone_id,name,boundary) VALUES
-('Z01','城西供水区',ST_MakeEnvelope(114.2604,30.588350000000002,114.28794,30.61175,4326)),
-('Z02','城北供水区',ST_MakeEnvelope(114.28793999999999,30.588350000000002,114.31548,30.61175,4326)),
-('Z03','高新供水区',ST_MakeEnvelope(114.31548,30.588350000000002,114.34302,30.61175,4326)),
-('Z04','西南供水区',ST_MakeEnvelope(114.2604,30.56495,114.28794,30.58835,4326)),
-('Z05','中心供水区',ST_MakeEnvelope(114.28793999999999,30.56495,114.31548,30.58835,4326)),
-('Z06','城东供水区',ST_MakeEnvelope(114.31548,30.56495,114.34302,30.58835,4326))
-ON CONFLICT(zone_id) DO NOTHING;
+('Z01','海曙演示供水区',ST_MakeEnvelope(121.439,29.848,121.547,29.884,4326)),
+('Z02','江北演示供水区',ST_MakeEnvelope(121.445,29.894,121.563,29.982,4326)),
+('Z03','鄞州演示供水区',ST_MakeEnvelope(121.542,29.807,121.657,29.857,4326)),
+('Z04','镇海演示供水区',ST_MakeEnvelope(121.589,29.935,121.715,29.994,4326)),
+('Z05','北仑演示供水区',ST_MakeEnvelope(121.75,29.876,121.893,29.935,4326)),
+('Z06','奉化演示供水区',ST_MakeEnvelope(121.379,29.644,121.443,29.739,4326))
+ON CONFLICT(zone_id) DO UPDATE SET name=EXCLUDED.name,boundary=EXCLUDED.boundary;
 
 INSERT INTO water_ref.monitoring_point(point_id,name,zone_id,location) VALUES
-('P001','西城水厂出口','Z01',ST_SetSRID(ST_MakePoint(114.26328,30.60875),4326)),
-('P002','文澜路北段','Z01',ST_SetSRID(ST_MakePoint(114.27705,30.6083),4326)),
-('P003','启明路交叉口','Z02',ST_SetSRID(ST_MakePoint(114.29082,30.60875),4326)),
-('P004','北苑加压站','Z02',ST_SetSRID(ST_MakePoint(114.30458999999999,30.6083),4326)),
-('P005','创新大道东段','Z03',ST_SetSRID(ST_MakePoint(114.31836,30.60875),4326)),
-('P006','科创园一期','Z03',ST_SetSRID(ST_MakePoint(114.33212999999999,30.6083),4326)),
-('P007','滨江路西段','Z01',ST_SetSRID(ST_MakePoint(114.26445,30.60095),4326)),
-('P008','文澜社区入口','Z01',ST_SetSRID(ST_MakePoint(114.27821999999999,30.6005),4326)),
-('P009','北湖路中段','Z02',ST_SetSRID(ST_MakePoint(114.29199,30.60095),4326)),
-('P010','体育中心南门','Z02',ST_SetSRID(ST_MakePoint(114.30575999999999,30.6005),4326)),
-('P011','高新二路末端','Z03',ST_SetSRID(ST_MakePoint(114.31953,30.60095),4326)),
-('P012','东湖公园北侧','Z03',ST_SetSRID(ST_MakePoint(114.3333,30.6005),4326)),
-('P013','文昌路末端','Z01',ST_SetSRID(ST_MakePoint(114.26328,30.59315),4326)),
-('P014','西城医院入口','Z01',ST_SetSRID(ST_MakePoint(114.27705,30.5927),4326)),
-('P015','中心水厂出口','Z02',ST_SetSRID(ST_MakePoint(114.29082,30.59315),4326)),
-('P016','人民路交叉口','Z02',ST_SetSRID(ST_MakePoint(114.30458999999999,30.5927),4326)),
-('P017','数字产业园','Z03',ST_SetSRID(ST_MakePoint(114.31836,30.59315),4326)),
-('P018','科技路末端','Z03',ST_SetSRID(ST_MakePoint(114.33212999999999,30.5927),4326)),
-('P019','南环路西段','Z04',ST_SetSRID(ST_MakePoint(114.26445,30.58535),4326)),
-('P020','西南加压站','Z04',ST_SetSRID(ST_MakePoint(114.27821999999999,30.5849),4326)),
-('P021','解放路中段','Z05',ST_SetSRID(ST_MakePoint(114.29199,30.58535),4326)),
-('P022','中央广场北侧','Z05',ST_SetSRID(ST_MakePoint(114.30575999999999,30.5849),4326)),
-('P023','东城大道西段','Z06',ST_SetSRID(ST_MakePoint(114.31953,30.58535),4326)),
-('P024','东城加压站','Z06',ST_SetSRID(ST_MakePoint(114.3333,30.5849),4326)),
-('P025','云山路南段','Z04',ST_SetSRID(ST_MakePoint(114.26328,30.57755),4326)),
-('P026','青禾社区入口','Z04',ST_SetSRID(ST_MakePoint(114.27705,30.5771),4326)),
-('P027','滨江大道中段','Z05',ST_SetSRID(ST_MakePoint(114.29082,30.57755),4326)),
-('P028','南湖社区入口','Z05',ST_SetSRID(ST_MakePoint(114.30458999999999,30.5771),4326)),
-('P029','东城医院西侧','Z06',ST_SetSRID(ST_MakePoint(114.31836,30.57755),4326)),
-('P030','云栖路交叉口','Z06',ST_SetSRID(ST_MakePoint(114.33212999999999,30.5771),4326)),
-('P031','西南路末端','Z04',ST_SetSRID(ST_MakePoint(114.26445,30.56975),4326)),
-('P032','青禾路南段','Z04',ST_SetSRID(ST_MakePoint(114.27821999999999,30.5693),4326)),
-('P033','南城加压站','Z05',ST_SetSRID(ST_MakePoint(114.29199,30.56975),4326)),
-('P034','南湖路末端','Z05',ST_SetSRID(ST_MakePoint(114.30575999999999,30.5693),4326)),
-('P035','东环路南段','Z06',ST_SetSRID(ST_MakePoint(114.31953,30.56975),4326)),
-('P036','东城水厂出口','Z06',ST_SetSRID(ST_MakePoint(114.3333,30.5693),4326))
-ON CONFLICT(point_id) DO NOTHING;
+('P001','海曙·西郊输水入口（演示）','Z01',ST_SetSRID(ST_MakePoint(121.445,29.868),4326)),
+('P002','海曙·集士港支线（演示）','Z01',ST_SetSRID(ST_MakePoint(121.462,29.861),4326)),
+('P003','海曙·望春压力点（演示）','Z01',ST_SetSRID(ST_MakePoint(121.483,29.878),4326)),
+('P004','海曙·西部生活区（演示）','Z01',ST_SetSRID(ST_MakePoint(121.501,29.871),4326)),
+('P005','海曙·月湖周边支线（演示）','Z01',ST_SetSRID(ST_MakePoint(121.532,29.867),4326)),
+('P006','海曙·海曙末梢点（演示）','Z01',ST_SetSRID(ST_MakePoint(121.541,29.854),4326)),
+('P007','江北·慈城片区入口（演示）','Z02',ST_SetSRID(ST_MakePoint(121.451,29.976),4326)),
+('P008','江北·江北西部支线（演示）','Z02',ST_SetSRID(ST_MakePoint(121.475,29.954),4326)),
+('P009','江北·洪塘压力点（演示）','Z02',ST_SetSRID(ST_MakePoint(121.502,29.944),4326)),
+('P010','江北·江北居住区（演示）','Z02',ST_SetSRID(ST_MakePoint(121.522,29.928),4326)),
+('P011','江北·文教片区支线（演示）','Z02',ST_SetSRID(ST_MakePoint(121.543,29.911),4326)),
+('P012','江北·三江北岸末梢（演示）','Z02',ST_SetSRID(ST_MakePoint(121.557,29.9),4326)),
+('P013','鄞州·钟公庙末梢点（演示）','Z03',ST_SetSRID(ST_MakePoint(121.548,29.834),4326)),
+('P014','鄞州·鄞州中心支线（演示）','Z03',ST_SetSRID(ST_MakePoint(121.562,29.825),4326)),
+('P015','鄞州·南部商务区入口（演示）','Z03',ST_SetSRID(ST_MakePoint(121.578,29.813),4326)),
+('P016','鄞州·下应片区压力点（演示）','Z03',ST_SetSRID(ST_MakePoint(121.612,29.818),4326)),
+('P017','鄞州·东部新城支线（演示）','Z03',ST_SetSRID(ST_MakePoint(121.628,29.851),4326)),
+('P018','鄞州·邱隘末梢点（演示）','Z03',ST_SetSRID(ST_MakePoint(121.651,29.85),4326)),
+('P019','镇海·庄市片区入口（演示）','Z04',ST_SetSRID(ST_MakePoint(121.595,29.941),4326)),
+('P020','镇海·镇海新城支线（演示）','Z04',ST_SetSRID(ST_MakePoint(121.628,29.965),4326)),
+('P021','镇海·骆驼末梢点（演示）','Z04',ST_SetSRID(ST_MakePoint(121.602,29.988),4326)),
+('P022','镇海·镇海北部压力点（演示）','Z04',ST_SetSRID(ST_MakePoint(121.651,29.987),4326)),
+('P023','镇海·蛟川片区支线（演示）','Z04',ST_SetSRID(ST_MakePoint(121.681,29.97),4326)),
+('P024','镇海·招宝山片区末梢（演示）','Z04',ST_SetSRID(ST_MakePoint(121.709,29.954),4326)),
+('P025','北仑·小港片区入口（演示）','Z05',ST_SetSRID(ST_MakePoint(121.756,29.929),4326)),
+('P026','北仑·北仑西部支线（演示）','Z05',ST_SetSRID(ST_MakePoint(121.787,29.917),4326)),
+('P027','北仑·新碶高压点（演示）','Z05',ST_SetSRID(ST_MakePoint(121.831,29.905),4326)),
+('P028','北仑·大碶片区压力点（演示）','Z05',ST_SetSRID(ST_MakePoint(121.802,29.882),4326)),
+('P029','北仑·霞浦片区支线（演示）','Z05',ST_SetSRID(ST_MakePoint(121.862,29.901),4326)),
+('P030','北仑·北仑东部末梢（演示）','Z05',ST_SetSRID(ST_MakePoint(121.887,29.889),4326)),
+('P031','奉化·江口片区入口（演示）','Z06',ST_SetSRID(ST_MakePoint(121.428,29.733),4326)),
+('P032','奉化·奉化北部通信点（演示）','Z06',ST_SetSRID(ST_MakePoint(121.427,29.711),4326)),
+('P033','奉化·岳林片区支线（演示）','Z06',ST_SetSRID(ST_MakePoint(121.437,29.68),4326)),
+('P034','奉化·锦屏片区压力点（演示）','Z06',ST_SetSRID(ST_MakePoint(121.407,29.665),4326)),
+('P035','奉化·奉化西部支线（演示）','Z06',ST_SetSRID(ST_MakePoint(121.385,29.679),4326)),
+('P036','奉化·奉化末梢点（演示）','Z06',ST_SetSRID(ST_MakePoint(121.402,29.65),4326))
+ON CONFLICT(point_id) DO UPDATE SET name=EXCLUDED.name,zone_id=EXCLUDED.zone_id,location=EXCLUDED.location;
 
 INSERT INTO water_ref.device_binding(source,device_id,point_id,valid_from) VALUES
 ('demo-iot','PRS-0001','P001','2026-01-01T00:00:00Z'),
@@ -85,11 +85,38 @@ INSERT INTO water_ref.device_binding(source,device_id,point_id,valid_from) VALUE
 ('demo-iot','PRS-0036','P036','2026-01-01T00:00:00Z')
 ON CONFLICT(source,device_id,valid_from) DO NOTHING;
 
-INSERT INTO water_ref.pipe_segment(pipe_id,zone_id,diameter_mm,material,geometry)
-SELECT 'DEMO-PIPE-' || point.point_id, point.zone_id, 300, '演示球墨铸铁', ST_MakeLine(point.location, following.location)
-FROM water_ref.monitoring_point point JOIN water_ref.monitoring_point following ON following.point_id='P' || lpad((substring(point.point_id from 2)::integer+1)::text,3,'0')
-WHERE substring(point.point_id from 2)::integer % 6 <> 0 AND point.point_id LIKE 'P%'
-ON CONFLICT(pipe_id) DO NOTHING;
+INSERT INTO water_ref.pipe_segment(pipe_id,zone_id,diameter_mm,material,geometry) VALUES
+('DEMO-PIPE-P001','Z01',200,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.445,29.868),4326),ST_SetSRID(ST_MakePoint(121.462,29.861),4326))),
+('DEMO-PIPE-P002','Z01',300,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.462,29.861),4326),ST_SetSRID(ST_MakePoint(121.483,29.878),4326))),
+('DEMO-PIPE-P003','Z01',400,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.483,29.878),4326),ST_SetSRID(ST_MakePoint(121.501,29.871),4326))),
+('DEMO-PIPE-P004','Z01',600,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.501,29.871),4326),ST_SetSRID(ST_MakePoint(121.532,29.867),4326))),
+('DEMO-PIPE-P005','Z01',200,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.532,29.867),4326),ST_SetSRID(ST_MakePoint(121.541,29.854),4326))),
+('DEMO-PIPE-P007','Z02',400,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.451,29.976),4326),ST_SetSRID(ST_MakePoint(121.475,29.954),4326))),
+('DEMO-PIPE-P008','Z02',600,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.475,29.954),4326),ST_SetSRID(ST_MakePoint(121.502,29.944),4326))),
+('DEMO-PIPE-P009','Z02',200,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.502,29.944),4326),ST_SetSRID(ST_MakePoint(121.522,29.928),4326))),
+('DEMO-PIPE-P010','Z02',300,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.522,29.928),4326),ST_SetSRID(ST_MakePoint(121.543,29.911),4326))),
+('DEMO-PIPE-P011','Z02',400,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.543,29.911),4326),ST_SetSRID(ST_MakePoint(121.557,29.9),4326))),
+('DEMO-PIPE-P013','Z03',200,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.548,29.834),4326),ST_SetSRID(ST_MakePoint(121.562,29.825),4326))),
+('DEMO-PIPE-P014','Z03',300,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.562,29.825),4326),ST_SetSRID(ST_MakePoint(121.578,29.813),4326))),
+('DEMO-PIPE-P015','Z03',400,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.578,29.813),4326),ST_SetSRID(ST_MakePoint(121.612,29.818),4326))),
+('DEMO-PIPE-P016','Z03',600,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.612,29.818),4326),ST_SetSRID(ST_MakePoint(121.628,29.851),4326))),
+('DEMO-PIPE-P017','Z03',200,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.628,29.851),4326),ST_SetSRID(ST_MakePoint(121.651,29.85),4326))),
+('DEMO-PIPE-P019','Z04',400,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.595,29.941),4326),ST_SetSRID(ST_MakePoint(121.628,29.965),4326))),
+('DEMO-PIPE-P020','Z04',600,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.628,29.965),4326),ST_SetSRID(ST_MakePoint(121.602,29.988),4326))),
+('DEMO-PIPE-P021','Z04',200,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.602,29.988),4326),ST_SetSRID(ST_MakePoint(121.651,29.987),4326))),
+('DEMO-PIPE-P022','Z04',300,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.651,29.987),4326),ST_SetSRID(ST_MakePoint(121.681,29.97),4326))),
+('DEMO-PIPE-P023','Z04',400,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.681,29.97),4326),ST_SetSRID(ST_MakePoint(121.709,29.954),4326))),
+('DEMO-PIPE-P025','Z05',200,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.756,29.929),4326),ST_SetSRID(ST_MakePoint(121.787,29.917),4326))),
+('DEMO-PIPE-P026','Z05',300,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.787,29.917),4326),ST_SetSRID(ST_MakePoint(121.831,29.905),4326))),
+('DEMO-PIPE-P027','Z05',400,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.831,29.905),4326),ST_SetSRID(ST_MakePoint(121.802,29.882),4326))),
+('DEMO-PIPE-P028','Z05',600,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.802,29.882),4326),ST_SetSRID(ST_MakePoint(121.862,29.901),4326))),
+('DEMO-PIPE-P029','Z05',200,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.862,29.901),4326),ST_SetSRID(ST_MakePoint(121.887,29.889),4326))),
+('DEMO-PIPE-P031','Z06',400,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.428,29.733),4326),ST_SetSRID(ST_MakePoint(121.427,29.711),4326))),
+('DEMO-PIPE-P032','Z06',600,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.427,29.711),4326),ST_SetSRID(ST_MakePoint(121.437,29.68),4326))),
+('DEMO-PIPE-P033','Z06',200,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.437,29.68),4326),ST_SetSRID(ST_MakePoint(121.407,29.665),4326))),
+('DEMO-PIPE-P034','Z06',300,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.407,29.665),4326),ST_SetSRID(ST_MakePoint(121.385,29.679),4326))),
+('DEMO-PIPE-P035','Z06',400,'演示球墨铸铁',ST_MakeLine(ST_SetSRID(ST_MakePoint(121.385,29.679),4326),ST_SetSRID(ST_MakePoint(121.402,29.65),4326)))
+ON CONFLICT(pipe_id) DO UPDATE SET zone_id=EXCLUDED.zone_id,diameter_mm=EXCLUDED.diameter_mm,material=EXCLUDED.material,geometry=EXCLUDED.geometry;
 
 WITH settings AS (
     SELECT * FROM (VALUES
@@ -145,10 +172,13 @@ FROM samples ON CONFLICT(source,event_id) DO NOTHING;
 
 INSERT INTO water_ops.alarm_event(alarm_id,point_id,alarm_type,severity,signal_state,workflow,started_at,recovered_at,trigger_mpa,rule_snapshot,owner,note) VALUES
 ('AL-20261201-001','P013','low','critical','active','pending','2026-12-01T02:24:00Z',NULL,0.142,'{"thresholdMpa":0.18,"demo":true}','未指派',''),
-('AL-20261201-002','P027','high','critical','active','acknowledged','2026-12-01T02:31:00Z',NULL,0.624,'{"thresholdMpa":0.6,"demo":true}','张工','已联系中心区运维核查泵站工况。'),
+('AL-20261201-002','P027','high','critical','active','acknowledged','2026-12-01T02:31:00Z',NULL,0.624,'{"thresholdMpa":0.6,"demo":true}','张工','已联系北仑演示区运维核查泵站工况。'),
 ('AL-20261201-003','P021','low','warning','active','processing','2026-12-01T02:35:00Z',NULL,0.163,'{"thresholdMpa":0.18,"demo":true}','李工','正在现场检查关联阀门。'),
 ('AL-20261201-004','P006','offline','warning','active','pending','2026-12-01T01:27:00Z',NULL,NULL,'{"thresholdMpa":null,"demo":true}','未指派',''),
 ('AL-20261201-005','P032','offline','warning','active','acknowledged','2026-12-01T01:27:00Z',NULL,NULL,'{"thresholdMpa":null,"demo":true}','王工','检查设备电源与通信状态。'),
 ('AL-20261201-006','P010','low','warning','recovered','processing','2026-12-01T00:18:00Z','2026-12-01T01:05:00Z',0.159,'{"thresholdMpa":0.18,"demo":true}','张工','09:05 压力已恢复，等待复核。')
 ON CONFLICT(alarm_id) DO NOTHING;
 
+UPDATE water_ops.alarm_event
+SET note='已联系北仑演示区运维核查泵站工况。'
+WHERE alarm_id='AL-20261201-002' AND note='已联系中心区运维核查泵站工况。';

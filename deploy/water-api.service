@@ -1,0 +1,24 @@
+[Unit]
+Description=Ningbo Water Spring Boot API
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=water-api
+Group=water-api
+EnvironmentFile=/etc/water-demo/api.env
+WorkingDirectory=/opt/water-demo
+ExecStart=/usr/bin/java -Xms96m -Xmx384m -XX:+ExitOnOutOfMemoryError -jar /opt/water-demo/api-current/water-api.jar
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+SuccessExitStatus=143
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

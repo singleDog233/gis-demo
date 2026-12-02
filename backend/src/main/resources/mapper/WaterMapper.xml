@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.water.mapper.WaterMapper">
+  <!-- 分区边界输出 WGS84 GeoJSON，颜色按分区编号稳定分配。 -->
+  <select id="zones" resultType="map">
+    SELECT zone_id AS "id", name, replace(name,'演示供水区','') AS "short",
+      (ARRAY['#4dcbb2','#80b6ed','#a59ae7','#e3bc79','#68b6c9','#e09699'])[1 + (row_number() OVER (ORDER BY zone_id)::integer - 1) % 6] AS color,
+      ST_AsGeoJSON(boundary) AS geometry
+    FROM water_ref.zone ORDER BY zone_id
+  </select>
+  <!-- 压力单位 MPa；绑定取业务时刻有效的最新映射，口径取邻近管线最大值（毫米）。 -->
+  <select id="points" resultType="map">
+    SELECT status.point_id AS "id", status.zone_id AS "zoneId", status.name,
+      binding.device_id AS "deviceId", ST_X(point.location) AS longitude, ST_Y(point.location) AS latitude,
+      status.pressure_mpa AS pressure, status.data_status AS status,
+      to_char(status.sampled_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "sampledAt",
+      point.low_limit_mpa AS "lowLimit", point.high_limit_mpa AS "highLimit",
+      (SELECT max(pipe.diameter_mm) FROM water_ref.pipe_segment pipe WHERE ST_DWithin(pipe.geometry,point.location,0.00001)) AS "pipeDiameter"
+    FROM water_ads.point_status(#{asOf}) status
+    JOIN water_ref.monitoring_point point ON status.point_id=point.point_id
+    LEFT JOIN LATERAL (SELECT device_id FROM water_ref.device_binding
+      WHERE point_id=point.point_id AND valid_from &lt;= #{asOf} AND (valid_to IS NULL OR valid_to &gt; #{asOf})
+      ORDER BY valid_from DESC,source,device_id LIMIT 1) binding ON true
+    ORDER BY status.point_id
+  </select>
+  <!-- 管网几何输出 WGS84 GeoJSON，口径单位毫米。 -->
+  <select id="pipes" resultType="map">
+    SELECT pipe_id AS "id", zone_id AS "zoneId", diameter_mm AS diameter, material,
+      ST_AsGeoJSON(geometry) AS geometry FROM water_ref.pipe_segment ORDER BY pipe_id
+  </select>
+  <!-- 只返回业务时刻已发生的事件，保留严重级别和乐观锁版本。 -->
+  <select id="alarms" resultType="map">
+    SELECT alarm_id AS "id",point_id AS "pointId",alarm_type AS type,
+      severity AS level,
+      CASE alarm_type WHEN 'low' THEN '管网持续低压' WHEN 'high' THEN '压力超过上限' WHEN 'offline' THEN '设备数据缺失' ELSE alarm_type END AS title,
+      trigger_mpa AS value,(rule_snapshot-&gt;&gt;'thresholdMpa')::numeric AS threshold,
+      to_char(started_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "startedAt",
+      signal_state AS signal,workflow,owner,note,version
+    FROM water_ops.alarm_event WHERE started_at &lt;= #{asOf} ORDER BY started_at DESC,alarm_id
+  </select>
+  <!-- 分区统计使用数据库统一口径，与本次查询时刻一致。 -->
+  <select id="dashboard" resultType="map">
+    SELECT zone_id AS "zoneId",total_points AS total,fresh_points AS fresh,normal_points AS normal,
+      low_points AS low,high_points AS high,offline_points AS offline,invalid_points AS invalid,
+      fresh_rate AS "freshRate",pending_alarms AS "pendingAlarms" FROM water_ads.dashboard(#{asOf}) ORDER BY zone_id
+  </select>
+  <!-- 每五分钟取窗口内最后一条已接收样本；缺测或非 GOOD 质量返回 null，时间为 Unix 毫秒。 -->
+  <select id="history" resultType="map">
+    SELECT (extract(epoch FROM moment)*1000)::bigint AS time,
+      CASE WHEN sample.quality='GOOD' THEN sample.pressure_mpa END AS value
+    FROM generate_series(#{start}::timestamptz,#{end}::timestamptz,interval '5 minutes') moment
+    LEFT JOIN LATERAL (SELECT pressure_mpa,quality FROM water_dwd.pressure_sample
+      WHERE point_id=#{id} AND sampled_at &lt;= moment AND sampled_at &gt; moment-interval '5 minutes'
+        AND received_at &lt;= #{end}
+      ORDER BY sampled_at DESC,received_at DESC,source,event_id DESC LIMIT 1) sample ON true
+    ORDER BY moment
+  </select>
+  <!-- 仅启用的测点允许查询历史。 -->
+  <select id="pointExists" resultType="int">SELECT count(*) FROM water_ref.monitoring_point WHERE point_id=#{id} AND enabled</select>
+  <!-- 轻量数据库连通性检查。 -->
+  <select id="health" resultType="int">SELECT 1</select>
+</mapper>
