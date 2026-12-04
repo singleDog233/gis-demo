@@ -25,6 +25,11 @@ public class ApiErrors {
     ResponseEntity<Map<String, Object>> badRequest(Exception error) {
         return ResponseEntity.badRequest().body(Map.of("status", 400, "message", "请求参数不正确，请检查状态、版本及字段长度"));
     }
+    /** 约束或并发写入冲突返回 409，数据库细节不暴露给客户端。 */
+    @ExceptionHandler({org.springframework.dao.DataIntegrityViolationException.class, org.springframework.dao.OptimisticLockingFailureException.class})
+    ResponseEntity<Map<String, Object>> conflict(Exception error) {
+        return ResponseEntity.status(409).body(Map.of("status", 409, "message", "数据已存在、引用无效或版本冲突，请刷新检查后重试"));
+    }
     /** 记录未预期异常，对外返回不含内部实现信息的 500 响应。 */
     @ExceptionHandler(Exception.class)
     ResponseEntity<Map<String, Object>> unexpected(Exception error) {

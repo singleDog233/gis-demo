@@ -62,4 +62,4 @@ export const fetchBootstrap = () => request<Bootstrap>('/bootstrap')
 /** 查询指定小时数的压力历史，支持取消已过期的请求。 */
 export const fetchHistory = (id:string,hours:number,signal?:AbortSignal) => request<PressureHistory>('/points/'+encodeURIComponent(id)+'/history?hours='+hours,{signal})
 /** 携带当前版本与操作凭证保存处置状态；并发版本冲突由服务端返回 409。 */
-export const saveAlarm = (alarm:Alarm,workflow:Workflow,owner:string,note:string,token:string) => request<Pick<Alarm,'id'|'workflow'|'owner'|'note'|'version'>>('/alarms/'+encodeURIComponent(alarm.id)+'/workflow',{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({workflow,owner,note,version:alarm.version})})
+export const saveAlarm = (alarm:Alarm,workflow:Workflow,owner:string,note:string,token:string) => request<Pick<Alarm,'id'|'workflow'|'owner'|'note'|'version'>>('/ops/alarms/'+encodeURIComponent(alarm.id)+'/workflow',{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({workflow,owner,note,version:alarm.version})})

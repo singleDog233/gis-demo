@@ -46,6 +46,8 @@ water:
   demo-as-of: ${WATER_DEMO_AS_OF:2026-12-01T02:42:00Z}
   # 共享写凭证；为空时禁用告警处置，不写入版本库。
   write-token: ${WATER_WRITE_TOKEN:}
+  # 持续清洗和预警默认关闭；真实采集环境设置为 true 并使用 live 模式。
+  worker-enabled: ${WATER_WORKER_ENABLED:false}
 logging:
   level:
     root: INFO

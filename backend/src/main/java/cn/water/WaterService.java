@@ -140,6 +140,12 @@ public class WaterService {
     /** 在同一事务中校验版本、更新处置并写入审计；共享凭证操作者记为 demo-operator。 */
     @Transactional
     public Map<String, Object> change(String id, AlarmChange change) {
+        return change(id, change, "demo-operator");
+    }
+
+    /** 使用已认证账号记录处置操作者，原有共享凭证接口仍保留兼容入口。 */
+    @Transactional
+    public Map<String, Object> change(String id, AlarmChange change, String actor) {
         AlarmEntity alarm = alarmMapper.selectById(id);
         if (alarm == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "告警不存在");
         if (!alarm.getVersion().equals(change.version()))
@@ -151,7 +157,7 @@ public class WaterService {
         alarm.setNote(change.note().trim());
         if (alarmMapper.updateById(alarm) != 1)
             throw new ResponseStatusException(HttpStatus.CONFLICT, "其他操作员已更新此告警，请刷新后重试");
-        alarmMapper.audit(id, "demo-operator", before, alarm.getWorkflow(), alarm.getOwner(), alarm.getNote(), alarm.getVersion());
+        alarmMapper.audit(id, actor, before, alarm.getWorkflow(), alarm.getOwner(), alarm.getNote(), alarm.getVersion());
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("id", id);
         result.put("workflow", alarm.getWorkflow());

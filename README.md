@@ -38,7 +38,7 @@ build 输出到 dist/，需要和后端 /api 路由一起部署；preview 只提
 - 设备台账、压力 CSV 导出、大屏全屏、桌面和手机响应式布局。
 - 处置状态保存在 PostgreSQL，带版本校验和操作记录；“刷新数据”重新读取，不重置告警。
 
-演示快照固定为北京时间 2026-12-01 10:42，不随系统时间伪造实时变化。告警为预置事件，未接入实时预警引擎。曲线读取数据库中已初始化的演示样本，缺少历史的时段显示为空；软件不计算实际漏损、爆管或全网压力。
+演示大屏快照固定为北京时间 2026-12-01 10:42；新工作台配置实时保存。HTTP IoT 接入可执行清洗、持续预警、恢复和通知，最新事件在统计报表工作台可见；切换 WATER_MODE=live 后大屏才按当前时间读取。曲线缺少历史的时段显示为空。水力模型提供单水源树状管网稳态演算，不推断漏损或爆管。
 
 ## 建议演示路径
 
@@ -53,7 +53,7 @@ build 输出到 dist/，需要和后端 /api 路由一起部署；preview 只提
 
 地图接入与地方投影说明见 [docs/map-integration.md](docs/map-integration.md)。在地图右上角“图层设置”中填写天地图 Key 后可切换在线底图；默认读取服务器本地的宁波道路、水系和地名，不自动更新；主动选择天地图时才调用其接口，失败回退本地底图。离线数据及 ODbL 许可见 `public/maps/README.md`。演示 `.prj` 位于 `public/projections/ningbo-demo.prj`，图层设置中可下载。
 
-SQL 初始化入口独立于前端；后端以受限业务账号查询数据库。已有库执行 database/05_api.sql 后启动 API，无需重新播种样本。
+SQL 初始化入口独立于前端；后端以受限业务账号查询数据库。已有库依次执行 database/05_api.sql、database/06_modules.sql 后启动 API，无需重新播种样本。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -63,6 +63,7 @@ SQL 初始化入口独立于前端；后端以受限业务账号查询数据库�
 | database/03_refresh.sql | 执行清洗、小时汇总及查询核对 |
 | database/04_demo_local_crs.sql | 可选的地方演示坐标注册和点、线、分区转换视图 |
 | database/05_api.sql | API 告警版本、审计与受限运行账号 |
+| database/06_modules.sql | 新工作台、账号会话、规则状态、SCADA、水力任务、通知与审计；可重复执行 |
 | scripts/Initialize-WaterWarehouse.ps1 | 通过 psql 顺序初始化，失败立即停止 |
 | scripts/check-warehouse.mjs | 内存 PostgreSQL + PostGIS 执行验证，无需安装数据库 |
 
@@ -89,7 +90,9 @@ npm.cmd run check:map
 - src/App.vue：页面、筛选、后端数据加载与告警处置。
 - docs/城市供水监测预警系统设计.md：整体设计。
 
-业务 API 已实现；后续需接入实际 IoT 消息、真实资产和规则引擎。前端曲线与数据库为同一数据源，不再分别生成。服务器写操作需要操作凭证，详情见 backend/README.md。
+业务 API 和八类工作台均有数据库实现。新增资产维护、数据接入、预警规则、SCADA、GIS 图层、水力模型、统计报表、账号与审计导航；登录后可保存配置、接收遥测、执行计算、流转工单与查看审计。接口、JSON 样例、权限和边界见 [工作台 API](docs/api-operations.md)，完成范围与验证见 [模块实施记录](docs/modules-implementation.md)。
+
+工作台无默认账号。使用已有部署操作凭证进入“账号与审计”创建首个管理员；后续账号密码登录。原有匿名虚构大屏保留，新 /api/ops 接口执行角色和分区校验。真实设备/MQTT/OPC-UA、实际 GeoServer 发布及 EPANET 校核需后续联调；当前 HTTP 接口、WMS 预览、简化求解器均可独立验证。
 
 
 ## 宁波演示区域
